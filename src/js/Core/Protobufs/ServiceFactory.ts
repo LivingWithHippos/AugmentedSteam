@@ -24,9 +24,18 @@ function WishlistService(user: UserInterface): Wishlist {
 function StoreBrowseService(user: UserInterface): StoreBrowse {
     return new StoreBrowse(async (method, requestData, callback) => {
         const url = new URL(`https://api.steampowered.com/IStoreBrowseService/${method.name}/v1`);
-        url.searchParams.set("access_token", await user.getWebApiToken());
+
+        // GetItems works anonymously; React community pages don't expose a token
+        const token = await user.getWebApiToken();
+        if (token) {
+            url.searchParams.set("access_token", token);
+        }
         url.searchParams.set("input_protobuf_encoded", base64.encode(requestData, 0 , requestData.length));
-        url.searchParams.set("origin", "https://store.steampowered.com");
+
+        // The API echoes this as Access-Control-Allow-Origin, so it must match the page making the request
+        url.searchParams.set("origin", /^https:\/\/(store\.steampowered|steamcommunity)\.com$/.test(window.location.origin)
+            ? window.location.origin
+            : "https://store.steampowered.com");
 
         const response = await fetch(url);
         const buffer = new Uint8Array(await response.arrayBuffer());
