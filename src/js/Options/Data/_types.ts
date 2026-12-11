@@ -131,6 +131,7 @@ export interface SettingsSchema {
         | "guides"
         | "reviews",
     showallstats: boolean,
+    followed_games_info: boolean,
     replacecommunityhublinks: boolean,
     hideannouncementcomments: boolean,
     showachinstore: boolean,

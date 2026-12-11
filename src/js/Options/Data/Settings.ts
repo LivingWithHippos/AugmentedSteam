@@ -119,6 +119,7 @@ export const DefaultSettings: Readonly<SettingsSchema> = {
     quickinv_diff: -0.01,
     community_default_tab: "",
     showallstats: true,
+    followed_games_info: true,
     replacecommunityhublinks: false,
     hideannouncementcomments: false,
     showachinstore: true,
