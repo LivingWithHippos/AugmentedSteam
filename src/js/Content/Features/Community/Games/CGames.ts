@@ -1,5 +1,6 @@
 import ContextType from "@Content/Modules/Context/ContextType";
 import FGamesStats from "./FGamesStats";
+import FFollowedGamesInfo from "./FFollowedGamesInfo";
 import type {ContextParams} from "@Content/Modules/Context/Context";
 import SteamFacade from "@Content/Modules/Facades/SteamFacade";
 import type {TReactQueryData} from "@Content/Features/_types";
@@ -29,6 +30,7 @@ export default class CGames extends CBase {
     constructor(params: ContextParams, games: TGame[]) {
         super(params, ContextType.GAMES, [
             FGamesStats,
+            FFollowedGamesInfo,
         ]);
 
         this.games = games;
